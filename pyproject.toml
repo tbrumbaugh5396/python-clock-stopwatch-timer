@@ -1,0 +1,127 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools-scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clock-timer-stopwatch"
+version = "1.1.0"
+description = "A comprehensive GUI application with clock, timer, and stopwatch functionality"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Clock Timer Stopwatch"}]
+keywords = ["clock", "timer", "stopwatch", "alarm", "gui", "wxpython", "desktop", "utility"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+]
+requires-python = ">=3.7"
+dependencies = [
+    "wxPython>=4.2.0",
+    "pygame>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.0",
+    "black>=22.0",
+    "flake8>=4.0",
+    "mypy>=0.900",
+    "build>=0.7",
+    "twine>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/clock-timer-stopwatch"
+Documentation = "https://github.com/your-username/clock-timer-stopwatch/blob/main/README.md"
+Repository = "https://github.com/your-username/clock-timer-stopwatch"
+"Bug Reports" = "https://github.com/your-username/clock-timer-stopwatch/issues"
+
+[project.scripts]
+clock-timer-stopwatch = "clock_stopwatch_timer:main"
+clock-app = "clock_stopwatch_timer:main"
+
+[project.gui-scripts]
+clock-timer-stopwatch-gui = "clock_stopwatch_timer:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clock_stopwatch_timer = [
+    "sounds/*.wav",
+    "sounds/*.mp3", 
+    "sounds/*.ogg",
+    "icons/*.png",
+    "icons/*.ico",
+    "icons/*.icns",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=clock_stopwatch_timer",
+    "--cov-report=term-missing",
+]
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "wx.*",
+    "pygame.*",
+]
+ignore_missing_imports = true

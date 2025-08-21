@@ -1,0 +1,33 @@
+# Include essential project files
+include README.md
+include LICENSE
+include requirements.txt
+include setup.py
+
+# Include sounds directory
+recursive-include sounds *.wav
+recursive-include sounds *.mp3
+recursive-include sounds *.ogg
+
+# Include icons directory  
+recursive-include icons *.png
+recursive-include icons *.ico
+recursive-include icons *.icns
+
+# Include scripts
+recursive-include scripts *.py
+
+# Include examples and documentation
+recursive-include examples *
+recursive-include docs *
+
+# Exclude development and build files
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *~
+global-exclude .DS_Store
+global-exclude *.egg-info
+global-exclude __pycache__
+prune .git
+prune build
+prune dist
